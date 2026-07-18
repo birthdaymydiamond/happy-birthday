@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Diamond</title>
+    <style>
+        /* اضافه شدن فونت Caveat برای نامه */
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Dancing+Script:wght@400..700&family=VT323&family=Nunito:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffe2ed 0%, #ffb3c6 100%);
+            font-family: 'Nunito', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Container for all screens */
+        .app-container {
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            position: relative;
+        }
+
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s ease-in-out;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ---------------------------------
+           New Intro Screen Animations (Cake Falling & Squishing)
+           --------------------------------- */
+        .cake-container {
+            position: relative;
+            width: 200px;
+            height: 190px;
+            margin: 0 auto 20px;
+        }
+
+        .cake-part {
+            position: absolute;
+            left: 0;
+            right: 0;
+            margin: 0 auto;
+            opacity: 0;
+            transform-origin: bottom center; /* مهم برای حالت آبکی و له شدن از پایین */
+            animation: dropAndSquish 0.6s ease-in-out forwards;
+        }
+
+        .cake-base {
+            bottom: 0;
+            width: 140px;
+            height: 50px;
+            background-color: #d81b60; /* Dark pink */
+            border-radius: 8px;
+            animation-delay: 0.2s;
+            border-bottom: 6px solid #ad1450;
+            z-index: 1;
+        }
+
+        .cake-middle {
+            bottom: 50px;
+            width: 110px;
+            height: 45px;
+            background-color: #ffb3c6; /* Light pink */
+            border-radius: 8px;
+            animation-delay: 0.9s;
+            border-bottom: 5px solid #d81b60;
+            z-index: 2;
+        }
+
+        .cake-top {
+            bottom: 95px;
+            width: 80px;
+            height: 40px;
+            background-color: #ffe2ed; /* Very light pink */
+            border-radius: 8px;
+            animation-delay: 1.6s;
+            border-bottom: 4px solid #ffb3c6;
+            z-index: 3;
+        }
+
+        .candle {
+            bottom: 135px;
+            width: 12px;
+            height: 35px;
+            background: repeating-linear-gradient(45deg, white, white 5px, #d81b60 5px, #d81b60 10px);
+            border-radius: 4px;
+            animation-delay: 2.3s;
+            z-index: 4;
+        }
+
+        .flame-container {
+            bottom: 172px;
+            width: 16px;
+            height: 24px;
+            animation-delay: 3.0s;
+            z-index: 5;
+        }
+
+        .flame {
+            width: 100%;
+            height: 100%;
+            background: #ffc107; /* Yellow/Orange */
+            border-radius: 50% 50% 20% 20%;
+            box-shadow: 0 0 15px rgba(255, 193, 7, 0.8), 0 0 30px rgba(255, 152, 0, 0.8);
+            animation: flicker 0.15s infinite alternate;
+        }
+
+        /* انیمیشن جدید برای افتادن آبکی و سفت شدن (Squash and Stretch) */
+        @keyframes dropAndSquish {
+            0% { transform: translateY(-250px) scale(1, 1); opacity: 0; }
+            45% { transform: translateY(0) scale(1, 1); opacity: 1; }
+            65% { transform: translateY(0) scale(1.3, 0.6); opacity: 1; }
+            85% { transform: translateY(0) scale(0.9, 1.15); opacity: 1; }
+            100% { transform: translateY(0) scale(1, 1); opacity: 1; }
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.1) translateY(-2px); opacity: 1; }
+        }
+
+        @keyframes fadeInUpText {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .intro-text {
+            font-family: 'Dancing Script', cursive;
+            color: #d81b60;
+            font-size: 3rem;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeInUpText 1.5s forwards;
+            animation-delay: 4.2s;
+        }
+
+        /* ---------------------------------
+           Retro Window Style & UI Elements
+           --------------------------------- */
+        .window {
+            background: #fff;
+            border: 2px solid #d81b60;
+            border-radius: 12px;
+            box-shadow: 6px 6px 0 rgba(216, 27, 96, 0.3);
+            width: 100%;
+            overflow: hidden;
+            z-index: 1; /* اطمینان از نمایش روی پس‌زمینه ایموجی‌ها */
+        }
+
+        .title-bar {
+            background: #d81b60;
+            color: white;
+            padding: 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'VT323', monospace;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+        }
+
+        .content {
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        input[type="password"] {
+            width: 80%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #ffb3c6;
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+        }
+
+        button.btn {
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #ad1450;
+            transition: all 0.1s;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        button.btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #ad1450;
+        }
+
+        .seal-btn {
+            width: 100px;
+            height: 100px;
+            background: #d81b60;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(216, 27, 96, 0.6);
+            margin: 20px auto;
+            border: 3px solid #ffb3c6;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .countdown-text {
+            font-size: 80px;
+            font-weight: bold;
+            color: #d81b60;
+            font-family: 'VT323', monospace;
+        }
+
+        .slider-container {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        input[type=range] {
+            width: 100%;
+            accent-color: #d81b60;
+        }
+
+        /* Scrollable Gallery Style */
+        .gallery-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            gap: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            padding-bottom: 10px;
+            scroll-behavior: smooth;
+        }
+        
+        .gallery-slider::-webkit-scrollbar { height: 8px; }
+        .gallery-slider::-webkit-scrollbar-thumb { background: #ffb3c6; border-radius: 10px; }
+
+        .gallery-slider img {
+            width: 100%;
+            flex: 0 0 100%;
+            height: 300px;
+            object-fit: cover;
+            scroll-snap-align: center;
+            border-radius: 8px;
+            border: 2px solid #ffe2ed;
+        }
+
+        /* Typewriter Letter Box */
+        .letter-content {
+            text-align: left;
+            font-size: 26px; /* سایز کمی بزرگتر برای خوانایی بهتر */
+            line-height: 1.5;
+            color: #4a4a4a;
+            height: 350px; 
+            overflow-y: auto;
+            padding-right: 10px;
+            font-family: 'Caveat', cursive; /* فونت فانتزی اما بسیار خوانا و شبیه دست‌خط */
+            white-space: pre-wrap; 
+        }
+        
+        .loading-gif {
+            width: 120px;
+            margin: 20px auto;
+        }
+
+        .letter-content::-webkit-scrollbar { width: 6px; }
+        .letter-content::-webkit-scrollbar-thumb { background: #ffb3c6; border-radius: 10px; }
+
+        /* استایل پس‌زمینه تزئینی نامه */
+        .letter-bg-decorations {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-content: space-around;
+            font-size: 2.5rem;
+            opacity: 0.3;
+            z-index: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.dropbox.com/scl/fi/u2mqm183ks34dukn7649h/Ravyn-Lenae-Love-Me-Not.mp3?rlkey=7rw2x2up5zdnwfaeddpzg7q80&st=grc8bcaj&raw=1" type="audio/mpeg">
+    </audio>
+
+    <div class="app-container">
+
+        <!-- Intro Screen (Animated Cake & Text) -->
+        <div id="screen-intro" class="screen active">
+            <div style="text-align: center; width: 100%;">
+                
+                <div class="cake-container">
+                    <div class="cake-part cake-base"></div>
+                    <div class="cake-part cake-middle"></div>
+                    <div class="cake-part cake-top"></div>
+                    <div class="cake-part candle"></div>
+                    <div class="cake-part flame-container">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+
+                <h1 class="intro-text">Happy Birthday<br>My Diamond!</h1>
+            </div>
+        </div>
+
+        <div id="screen-login" class="screen">
+            <div class="window">
+                <div class="title-bar">
+                    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                    <span>LOGIN.EXE</span>
+                </div>
+                <div class="content">
+                    <h3>Enter the secret password 💎</h3>
+                    <input type="password" id="password-input" placeholder="Password...">
+                    <br>
+                    <button class="btn" onclick="checkPassword()">Unlock</button>
+                    <p id="error-msg" style="color: red; display: none; font-size: 14px;">Incorrect password!</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-hold" class="screen">
+            <div class="window" style="background: #a62d5f; color: white;">
+                <div class="title-bar" style="background: #7a1d43;">
+                    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                    <span>SEAL.EXE</span>
+                </div>
+                <div class="content">
+                    <h2 style="color: white;">DON'T LET GO UNTIL IT OPENS!</h2>
+                    <div class="seal-btn" onmousedown="startHold()" onmouseup="stopHold()" ontouchstart="startHold()" ontouchend="stopHold()">
+                        HOLD ME 🖤
+                    </div>
+                    <p style="font-size: 12px;">(Press and hold the button)</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-countdown" class="screen">
+            <div class="window">
+                <div class="title-bar">
+                    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                    <span>LOADING...</span>
+                </div>
+                <div class="content">
+                    <div class="countdown-text" id="countdown-number">3</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-loading" class="screen">
+            <div class="window">
+                <div class="title-bar">
+                    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                    <span>SURPRISE.EXE</span>
+                </div>
+                <div class="content">
+                    <img src="https://media.giphy.com/media/hAghJk1NqG3K0/giphy.gif" class="loading-gif" alt="Cute loading" style="border-radius: 10px;">
+                    <h3>Loading your birthday surprise...</h3>
+                    <p>✈️ 🎀 ✨</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-born" class="screen">
+            <div class="window">
+                <div class="title-bar">
+                    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                    <span>PARTY.EXE</span>
+                </div>
+                <div class="content">
+                    <h1 style="font-size: 3rem; margin: 0;">🎉</h1>
+                    <h2>My beautiful girl was born 19 years ago today!</h2>
+                    <p>✨ Yes, it's YOU! A little surprise awaits... ✨</p>
+                    <button class="btn" onclick="nextScreen('screen-cake')">Start the surprise 💖</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-cake" class="screen">
+            <div class="window">
+                <div class="title-bar">
+                    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                    <span>CAKE.EXE</span>
+                </div>
+                <div class="content">
+                    <h3>Slide to Cut the Cake! 🎂</h3>
+                    <h1 id="cake-display" style="font-size: 5rem; margin: 10px 0;">🎂</h1>
+                    <div class="slider-container">
+                        <input type="range" id="cake-slider" min="0" max="100" value="0" oninput="checkCakeSlider()">
+                    </div>
+                    <p id="cake-msg" style="margin-top: 15px; font-weight: bold; color: #d81b60; display: none;">
+                        Happy 19th Birthday, My diamond! 💎✨
+                        <br><br>
+                        <button class="btn" onclick="nextScreen('screen-gallery')">Next ➔</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-gallery" class="screen">
+            <div class="window">
+                <div class="title-bar">
+                    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                    <span>GALLERY.EXE</span>
+                </div>
+                <div class="content">
+                    <h2 style="margin-top: 0;">Our Memories 🫀</h2>
+                    <p>Swipe or tap Next to view 💎</p>
+                    
+                    <div class="gallery-slider" id="gallery-slider">
+                        <img src="https://i.postimg.cc/R3zKrNW1/image1.jpg" alt="Memory 1">
+                        <img src="https://i.postimg.cc/nstB8CX4/image2.jpg" alt="Memory 2">
+                        <img src="https://i.postimg.cc/CZVkyzRc/image3.jpg" alt="Memory 3">
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                        <button class="btn" style="padding: 8px 15px; font-size: 14px;" onclick="scrollGallery(-1)">⬅ Prev</button>
+                        <button class="btn" style="padding: 8px 15px; font-size: 14px;" onclick="scrollGallery(1)">Next ➡</button>
+                    </div>
+
+                    <button class="btn" onclick="nextScreen('screen-letter-seal')" style="width: 100%;">💌 Read Letter</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-letter-seal" class="screen">
+            <div class="window">
+                <div class="title-bar">
+                    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                    <span>LETTER.EXE</span>
+                </div>
+                <div class="content">
+                    <h2>A Letter For You 💎</h2>
+                    <p>Tap the wax seal to open your special message</p>
+                    <div class="seal-btn" style="background: #e74c3c; border-color: #f1c40f;" onclick="openLetter()">
+                        💌
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-letter" class="screen">
+            <!-- پس‌زمینه ایموجی‌ها -->
+            <div class="letter-bg-decorations">
+                <span>💎</span> <span>💖</span> <span>🎂</span> <span>🎀</span> <span>✨</span>
+                <span>💖</span> <span>💎</span> <span>🎂</span> <span>✨</span> <span>🎀</span>
+                <span>🎂</span> <span>🎀</span> <span>💎</span> <span>💖</span> <span>✨</span>
+                <span>✨</span> <span>💖</span> <span>🎀</span> <span>💎</span> <span>🎂</span>
+            </div>
+            <div class="window">
+                <div class="title-bar">
+                    <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+                    <span>MESSAGE.TXT</span>
+                </div>
+                <div class="content">
+                    <div class="letter-content" id="typed-letter">
+                        </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- 0. Intro Animation Timing ---
+        setTimeout(() => {
+            nextScreen('screen-login');
+        }, 8500);
+
+        // --- 1. Password Logic ---
+        function checkPassword() {
+            const pass = document.getElementById('password-input').value.toLowerCase().trim();
+            if (pass === 'dejavu') {
+                const bgMusic = document.getElementById('bg-music');
+                bgMusic.volume = 0.5;
+                bgMusic.play().catch(e => console.log("Audio play prevented"));
+                
+                nextScreen('screen-hold');
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        // --- Navigation Logic ---
+        function nextScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        // --- 2. Hold Logic ---
+        let holdTimer;
+        function startHold() {
+            holdTimer = setTimeout(() => {
+                startCountdown();
+            }, 1500); 
+        }
+        function stopHold() {
+            clearTimeout(holdTimer);
+        }
+
+        // --- 3. Countdown & Loading Logic ---
+        function startCountdown() {
+            nextScreen('screen-countdown');
+            let count = 3;
+            const countEl = document.getElementById('countdown-number');
+            
+            const interval = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    countEl.innerText = count;
+                } else {
+                    clearInterval(interval);
+                    showLoading();
+                }
+            }, 1000);
+        }
+
+        function showLoading() {
+            nextScreen('screen-loading');
+            setTimeout(() => {
+                nextScreen('screen-born');
+            }, 3000);
+        }
+
+        // --- 4. Cut Cake Logic ---
+        function checkCakeSlider() {
+            const slider = document.getElementById('cake-slider');
+            const display = document.getElementById('cake-display');
+            const msg = document.getElementById('cake-msg');
+
+            if (slider.value >= 90) {
+                display.innerText = '🍰✨';
+                msg.style.display = 'block';
+                slider.disabled = true;
+            }
+        }
+
+        // --- 5. New Gallery Logic (Smooth Scroll) ---
+        function scrollGallery(direction) {
+            const slider = document.getElementById('gallery-slider');
+            const scrollAmount = slider.clientWidth + 10;
+            slider.scrollBy({ left: direction * scrollAmount, behavior: 'smooth' });
+        }
+
+        // --- 6. Typewriter Effect Logic for Letter ---
+        const letterText = `My Dearest Mahla, hello. I hope you are doing well. 💎
+Today is a day I can never erase from my memory. Exactly two years ago, on your birthday, a single message changed everything and our beautiful story began. 🤍
+I know it has been a while since we drifted apart and our circumstances have changed. But as your birthday drew near, I thought maybe this day could be an excuse for me to sincerely apologize for my past behavior and for not understanding you. Perhaps, on this special occasion, you could forgive those moments or at least let them fade in your mind, so we can bridge this distance. That is why I couldn't stop myself from making one deep wish... ✨
+I wish the déjà vu of two years ago would repeat itself and we could find our way back to each other—but this time, for eternity and forever. ♾️❤️
+Please take your time and think about this new beginning in your own quiet moments. There is no rush to answer at all; just listen to your heart. Whenever you are ready, I will be right here waiting for you. 💌
+I am giving you this letter along with this gift. I hope you like it, and I truly wish it touches your heart and brings a bright smile to your face. 🎁
+Happy Birthday. 🎂🌹
+Someone who still thinks of you, Hossein♥`;
+
+        const letterArray = Array.from(letterText); 
+        let typeIndex = 0;
+        let isTypingStarted = false;
+
+        function openLetter() {
+            nextScreen('screen-letter');
+            if (!isTypingStarted) {
+                isTypingStarted = true;
+                document.getElementById("typed-letter").innerHTML = "";
+                setTimeout(typeWriter, 500); 
+            }
+        }
+
+        function typeWriter() {
+            if (typeIndex < letterArray.length) {
+                let char = letterArray[typeIndex];
+                
+                if (char === '\n') {
+                    document.getElementById("typed-letter").innerHTML += "<br>";
+                } else {
+                    document.getElementById("typed-letter").innerHTML += char;
+                }
+                
+                typeIndex++;
+                
+                const letterBox = document.getElementById('typed-letter');
+                letterBox.scrollTop = letterBox.scrollHeight;
+
+                setTimeout(typeWriter, 40); 
+            }
+        }
+    </script>
+</body>
+</html>
